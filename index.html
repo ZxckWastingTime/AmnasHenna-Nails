@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amna · Henna Hands &amp; Nails</title>
+  <meta name="description" content="Amna - henna on hands and nails.">
+  <meta name="theme-color" content="#6b3e26">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <!-- Link previews when the site is shared (WhatsApp, Instagram, iMessage...).
+       After publishing, change og:image and og:url to the full https:// addresses. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Amna · Henna Hands &amp; Nails">
+  <meta property="og:description" content="Henna and nail art, done by hand.">
+  <meta property="og:image" content="images/henna-arch-fingers.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=17">
+</head>
+<body>
+
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <!-- Henna line-art decorations (drawn once, reused below). pathLength="1" lets CSS draw them in. -->
+  <svg class="deco-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="d-petal-a" pathLength="1" d="M0 -22 C 7 -30, 7 -40, 0 -48 C -7 -40, -7 -30, 0 -22 Z"/>
+      <path id="d-petal-b" pathLength="1" d="M0 -54 C 12 -64, 14 -80, 0 -94 C -14 -80, -12 -64, 0 -54 Z"/>
+      <path id="d-petal-c" pathLength="1" d="M0 -62 C 5 -68, 6 -76, 0 -84 C -6 -76, -5 -68, 0 -62 Z"/>
+      <circle id="d-dot" pathLength="1" r="1.6"/>
+      <path id="d-leaf" pathLength="1" d="M0 0 C 8 -10, 22 -12, 30 -6 C 22 2, 8 4, 0 0 Z"/>
+
+      <!-- Mandala -->
+      <symbol id="d-mandala" viewBox="-110 -110 220 220">
+        <circle pathLength="1" r="6"/>
+        <circle pathLength="1" r="14"/>
+        <circle pathLength="1" r="22"/>
+        <use href="#d-petal-a"/><use href="#d-petal-a" transform="rotate(30)"/><use href="#d-petal-a" transform="rotate(60)"/>
+        <use href="#d-petal-a" transform="rotate(90)"/><use href="#d-petal-a" transform="rotate(120)"/><use href="#d-petal-a" transform="rotate(150)"/>
+        <use href="#d-petal-a" transform="rotate(180)"/><use href="#d-petal-a" transform="rotate(210)"/><use href="#d-petal-a" transform="rotate(240)"/>
+        <use href="#d-petal-a" transform="rotate(270)"/><use href="#d-petal-a" transform="rotate(300)"/><use href="#d-petal-a" transform="rotate(330)"/>
+        <circle pathLength="1" r="54"/>
+        <use href="#d-petal-b" transform="rotate(15)"/><use href="#d-petal-b" transform="rotate(45)"/><use href="#d-petal-b" transform="rotate(75)"/>
+        <use href="#d-petal-b" transform="rotate(105)"/><use href="#d-petal-b" transform="rotate(135)"/><use href="#d-petal-b" transform="rotate(165)"/>
+        <use href="#d-petal-b" transform="rotate(195)"/><use href="#d-petal-b" transform="rotate(225)"/><use href="#d-petal-b" transform="rotate(255)"/>
+        <use href="#d-petal-b" transform="rotate(285)"/><use href="#d-petal-b" transform="rotate(315)"/><use href="#d-petal-b" transform="rotate(345)"/>
+        <use href="#d-petal-c"/><use href="#d-petal-c" transform="rotate(30)"/><use href="#d-petal-c" transform="rotate(60)"/>
+        <use href="#d-petal-c" transform="rotate(90)"/><use href="#d-petal-c" transform="rotate(120)"/><use href="#d-petal-c" transform="rotate(150)"/>
+        <use href="#d-petal-c" transform="rotate(180)"/><use href="#d-petal-c" transform="rotate(210)"/><use href="#d-petal-c" transform="rotate(240)"/>
+        <use href="#d-petal-c" transform="rotate(270)"/><use href="#d-petal-c" transform="rotate(300)"/><use href="#d-petal-c" transform="rotate(330)"/>
+        <use href="#d-dot" transform="rotate(0) translate(0 -102)"/><use href="#d-dot" transform="rotate(15) translate(0 -102)"/>
+        <use href="#d-dot" transform="rotate(30) translate(0 -102)"/><use href="#d-dot" transform="rotate(45) translate(0 -102)"/>
+        <use href="#d-dot" transform="rotate(60) translate(0 -102)"/><use href="#d-dot" transform="rotate(75) translate(0 -102)"/>
+        <use href="#d-dot" transform="rotate(90) translate(0 -102)"/><use href="#d-dot" transform="rotate(105) translate(0 -102)"/>
+        <use href="#d-dot" transform="rotate(120) translate(0 -102)"/><use href="#d-dot" transform="rotate(135) translate(0 -102)"/>
+        <use href="#d-dot" transform="rotate(150) translate(0 -102)"/><use href="#d-dot" transform="rotate(165) translate(0 -102)"/>
+        <use href="#d-dot" transform="rotate(180) translate(0 -102)"/><use href="#d-dot" transform="rotate(195) translate(0 -102)"/>
+        <use href="#d-dot" transform="rotate(210) translate(0 -102)"/><use href="#d-dot" transform="rotate(225) translate(0 -102)"/>
+        <use href="#d-dot" transform="rotate(240) translate(0 -102)"/><use href="#d-dot" transform="rotate(255) translate(0 -102)"/>
+        <use href="#d-dot" transform="rotate(270) translate(0 -102)"/><use href="#d-dot" transform="rotate(285) translate(0 -102)"/>
+        <use href="#d-dot" transform="rotate(300) translate(0 -102)"/><use href="#d-dot" transform="rotate(315) translate(0 -102)"/>
+        <use href="#d-dot" transform="rotate(330) translate(0 -102)"/><use href="#d-dot" transform="rotate(345) translate(0 -102)"/>
+      </symbol>
+
+      <!-- Paisley -->
+      <symbol id="d-paisley" viewBox="0 0 120 190">
+        <path pathLength="1" d="M62 182 C 18 172, 4 120, 28 84 C 46 56, 92 50, 96 14 C 118 56, 114 112, 92 146 C 82 164, 74 178, 62 182 Z"/>
+        <path pathLength="1" d="M62 168 C 30 160, 20 124, 38 94 C 54 70, 84 64, 90 40 C 102 74, 98 112, 82 138 C 76 152, 70 164, 62 168 Z"/>
+        <path pathLength="1" d="M96 14 C 92 22, 83 22, 83 15 C 83 9, 91 9, 91 14"/>
+        <circle pathLength="1" cx="60" cy="128" r="9"/>
+        <circle pathLength="1" cx="60" cy="110" r="5"/><circle pathLength="1" cx="76" cy="122" r="5"/>
+        <circle pathLength="1" cx="72" cy="142" r="5"/><circle pathLength="1" cx="48" cy="143" r="5"/>
+        <circle pathLength="1" cx="44" cy="122" r="5"/>
+        <use href="#d-dot" x="12" y="124"/><use href="#d-dot" x="16" y="100"/><use href="#d-dot" x="28" y="72"/>
+        <use href="#d-dot" x="52" y="54"/><use href="#d-dot" x="78" y="42"/><use href="#d-dot" x="108" y="36"/>
+        <use href="#d-dot" x="116" y="80"/><use href="#d-dot" x="112" y="118"/><use href="#d-dot" x="98" y="158"/>
+      </symbol>
+
+      <!-- Trailing vine -->
+      <symbol id="d-vine" viewBox="0 0 80 400">
+        <path pathLength="1" d="M40 0 C 20 50, 60 100, 40 150 C 20 200, 60 250, 40 300 C 25 340, 45 370, 40 400"/>
+        <use href="#d-leaf" transform="translate(36 40) rotate(-25)"/>
+        <use href="#d-leaf" transform="translate(48 96) scale(-1 1) rotate(-25)"/>
+        <use href="#d-leaf" transform="translate(36 142) rotate(-20)"/>
+        <use href="#d-leaf" transform="translate(48 204) scale(-1 1) rotate(-25)"/>
+        <use href="#d-leaf" transform="translate(36 252) rotate(-20)"/>
+        <use href="#d-leaf" transform="translate(46 304) scale(-1 1) rotate(-25)"/>
+        <use href="#d-leaf" transform="translate(38 352) rotate(-15)"/>
+        <path pathLength="1" d="M40 74 c -10 0, -12 -10, -5 -12 c 5 -1, 6 5, 2 6"/>
+        <path pathLength="1" d="M42 228 c 10 0, 12 -10, 5 -12 c -5 -1, -6 5, -2 6"/>
+        <use href="#d-dot" x="54" y="30"/><use href="#d-dot" x="24" y="118"/><use href="#d-dot" x="56" y="180"/>
+        <use href="#d-dot" x="24" y="272"/><use href="#d-dot" x="54" y="330"/>
+      </symbol>
+
+      <!-- Bold (filled) motifs -->
+      <symbol id="d-lotus" viewBox="-32 -26 64 48">
+        <path d="M0 -22 C 8 -11, 8 2, 0 10 C -8 2, -8 -11, 0 -22 Z"/>
+        <path d="M0 10 C -4 -2, -13 -11, -24 -11 C -22 0, -13 9, 0 10 Z"/>
+        <path d="M0 10 C 4 -2, 13 -11, 24 -11 C 22 0, 13 9, 0 10 Z"/>
+        <path d="M-2 10 C -10 6, -20 4, -28 7 C -21 13, -10 14, -2 10 Z"/>
+        <path d="M2 10 C 10 6, 20 4, 28 7 C 21 13, 10 14, 2 10 Z"/>
+        <path d="M-18 16 Q0 24 18 16" fill="none"/>
+        <circle cx="0" cy="19.5" r="1.8"/><circle cx="-9" cy="18" r="1.3"/><circle cx="9" cy="18" r="1.3"/>
+      </symbol>
+      <symbol id="d-corner" viewBox="0 0 120 120">
+        <path d="M10 10 C 40 8, 72 16, 112 10" fill="none"/>
+        <path d="M10 10 C 8 40, 16 72, 10 112" fill="none"/>
+        <path d="M12 12 C 30 14, 46 28, 52 52 C 28 46, 14 30, 12 12 Z"/>
+        <circle cx="30" cy="30" r="3.2"/>
+        <path d="M34 11 C 40 3, 50 2, 56 6 C 50 12, 40 13, 34 11 Z"/>
+        <path d="M62 14 C 68 22, 78 23, 84 19 C 78 13, 68 12, 62 14 Z"/>
+        <path d="M88 11 C 94 4, 102 3, 107 6 C 102 11, 94 12, 88 11 Z"/>
+        <path d="M11 34 C 3 40, 2 50, 6 56 C 12 50, 13 40, 11 34 Z"/>
+        <path d="M14 62 C 22 68, 23 78, 19 84 C 13 78, 12 68, 14 62 Z"/>
+        <path d="M11 88 C 4 94, 3 102, 6 107 C 11 102, 12 94, 11 88 Z"/>
+        <circle cx="62" cy="34" r="2.2"/><circle cx="34" cy="62" r="2.2"/>
+        <path d="M112 10 c 5 1, 6 6, 2 7 c -3 0, -3 -3, -1 -4" fill="none"/>
+        <path d="M10 112 c 1 5, 6 6, 7 2 c 0 -3, -3 -3, -4 -1" fill="none"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Fixed background: one image per section, crossfaded as you scroll -->
+  <div class="page-bg" aria-hidden="true">
+    <div class="page-bg-layer" data-bg="home"><img src="images/henna-arch-fingers.jpg" alt=""></div>
+    <div class="page-bg-layer" data-bg="about"><img src="images/henna-floral-vine.jpg" alt=""></div>
+    <div class="page-bg-layer" data-bg="henna"><img src="images/henna-two-hands.jpg" alt=""></div>
+    <div class="page-bg-layer" data-bg="nails"><img src="images/nails-tortoiseshell-gold.jpg" alt=""></div>
+    <div class="page-bg-layer" data-bg="services"><img src="images/nails-blueberry-polka.jpg" alt=""></div>
+    <div class="page-bg-layer" data-bg="booking"><img src="images/nails-seaside-stripes.jpg" alt=""></div>
+  </div>
+
+  <header class="site-header">
+    <a href="#home" class="logo">Amna</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav">
+      <a href="#about">About</a>
+      <a href="#henna">Henna</a>
+      <a href="#nails">Nails</a>
+      <a href="#services">Services &amp; Prices</a>
+      <a href="#booking" class="nav-cta">Book now</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section id="home" class="hero" data-bg="home">
+      <svg class="deco deco--hero-mandala deco--spin reveal" aria-hidden="true" focusable="false"><use href="#d-mandala"/></svg>
+      <svg class="deco deco--hero-paisley reveal" aria-hidden="true" focusable="false" style="--i:3"><use href="#d-paisley"/></svg>
+      <svg class="deco deco--hero-vine reveal" aria-hidden="true" focusable="false" style="--i:2"><use href="#d-vine"/></svg>
+      <div class="hero-text reveal">
+        <p class="eyebrow">Henna on hands &amp; nails</p>
+        <h1 class="script">Amna</h1>
+        <p class="lead">Henna and nail art, done by hand.</p>
+        <a href="#booking" class="btn">Book now</a>
+      </div>
+      <figure class="hero-photo photo" style="--i:2">
+        <div class="frame">
+          <img src="images/henna-arch-fingers.jpg" alt="Henna by Amna: arch design across the back of the hand, with banded patterns on each finger" fetchpriority="high">
+        </div>
+      </figure>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section" data-bg="about">
+      <svg class="deco deco-bold deco--about-corner-tl reveal" aria-hidden="true" focusable="false"><use href="#d-corner"/></svg>
+      <svg class="deco deco-bold deco--about-corner-br reveal" aria-hidden="true" focusable="false" style="--i:2"><use href="#d-corner"/></svg>
+      <h2 class="section-title reveal">About</h2>
+      <div class="about-grid">
+        <!-- Artist photo placeholder: replace the whole <div class="placeholder-art"> with
+             <img src="images/amna.jpg" alt="Amna, henna artist"> once her photo is in. -->
+        <figure class="about-photo photo" style="--i:0">
+          <div class="frame">
+            <div class="placeholder-art" aria-hidden="true">
+              <svg class="placeholder-mandala"><use href="#d-mandala"/></svg>
+              <span class="placeholder-monogram">A</span>
+              <span class="placeholder-label">Photo of Amna</span>
+            </div>
+          </div>
+          <figcaption>The artist</figcaption>
+        </figure>
+        <div class="about-text reveal" style="--i:1">
+          <p>About text goes here. Tell your story, your experience, and what makes your henna special.</p>
+        </div>
+      </div>
+      <svg class="deco deco--about-mandala deco--spin reveal" aria-hidden="true" focusable="false"><use href="#d-mandala"/></svg>
+      <svg class="deco deco--about-l reveal" aria-hidden="true" focusable="false"><use href="#d-paisley"/></svg>
+      <svg class="deco deco--about-r reveal" aria-hidden="true" focusable="false" style="--i:1"><use href="#d-paisley"/></svg>
+    </section>
+
+    <!-- HENNA GALLERY -->
+    <section id="henna" class="section" data-bg="henna">
+      <svg class="deco deco--henna-corner deco--spin reveal" aria-hidden="true" focusable="false"><use href="#d-mandala"/></svg>
+      <h2 class="section-title reveal">Henna</h2>
+      <div class="gallery gallery--henna">
+        <figure class="shot photo" tabindex="0" role="button" aria-label="Open photo: floral vine" style="--i:0">
+          <div class="frame"><img src="images/henna-floral-vine.jpg" alt="Henna by Amna: floral vine from wrist to fingers" data-caption="Henna · floral vine" loading="lazy" decoding="async"></div>
+          <figcaption><span class="num">01</span>Floral vine</figcaption>
+        </figure>
+        <figure class="shot photo" tabindex="0" role="button" aria-label="Open photo: florals on both hands" style="--i:1">
+          <div class="frame"><img src="images/henna-two-hands.jpg" alt="Henna by Amna: floral henna on both hands" data-caption="Henna · florals on both hands" loading="lazy" decoding="async"></div>
+          <figcaption><span class="num">02</span>Florals on both hands</figcaption>
+        </figure>
+        <figure class="shot photo" tabindex="0" role="button" aria-label="Open photo: arch and finger bands" style="--i:2">
+          <div class="frame"><img src="images/henna-arch-fingers.jpg" alt="Henna by Amna: arch design with banded fingers" data-caption="Henna · arch and finger bands" loading="lazy" decoding="async"></div>
+          <figcaption><span class="num">03</span>Arch &amp; finger bands</figcaption>
+        </figure>
+        <svg class="deco deco--henna-mandala deco--spin reveal" aria-hidden="true" focusable="false"><use href="#d-mandala"/></svg>
+        <svg class="deco deco--henna-vine reveal" aria-hidden="true" focusable="false"><use href="#d-vine"/></svg>
+        <svg class="deco deco-bold deco--henna-bold reveal" aria-hidden="true" focusable="false" style="--i:1"><use href="#d-paisley"/></svg>
+      </div>
+    </section>
+
+    <!-- NAILS GALLERY -->
+    <section id="nails" class="section" data-bg="nails">
+      <svg class="deco deco--nails-corner deco--spin reveal" aria-hidden="true" focusable="false"><use href="#d-mandala"/></svg>
+      <h2 class="section-title reveal">Nails</h2>
+      <div class="gallery gallery--nails">
+        <figure class="shot photo" tabindex="0" role="button" aria-label="Open photo: tortoiseshell and gold" style="--i:0">
+          <div class="frame"><img src="images/nails-tortoiseshell-gold.jpg" alt="Nails by Amna: almond press-on set in nude and tortoiseshell with raised gold accents and pearl flowers" data-caption="Nails · tortoiseshell and gold" loading="lazy" decoding="async"></div>
+          <figcaption><span class="num">01</span>Tortoiseshell &amp; gold</figcaption>
+        </figure>
+        <figure class="shot photo" tabindex="0" role="button" aria-label="Open photo: seaside stripes and dots" style="--i:1">
+          <div class="frame"><img src="images/nails-seaside-stripes.jpg" alt="Nails by Amna: press-on set with blue and peach stripes, polka dots and gold starfish" data-caption="Nails · seaside stripes and dots" loading="lazy" decoding="async"></div>
+          <figcaption><span class="num">02</span>Seaside stripes</figcaption>
+        </figure>
+        <figure class="shot photo" tabindex="0" role="button" aria-label="Open photo: blueberry polka dot French tips" style="--i:2">
+          <div class="frame"><img src="images/nails-blueberry-polka.jpg" alt="Nails by Amna: blue French-tip press-on set with polka dots and small 3D blueberries" data-caption="Nails · blueberry polka dot French tips" loading="lazy" decoding="async"></div>
+          <figcaption><span class="num">03</span>Blueberry French tips</figcaption>
+        </figure>
+        <figure class="shot photo shot--wide" tabindex="0" role="button" aria-label="Open photo: pink and green garden" style="--i:0">
+          <div class="frame"><img src="images/nails-pink-green-floral.jpg" alt="Nails by Amna: pink and green press-on set with 3D flowers, ladybirds, gold swirls and pearls" data-caption="Nails · pink and green garden" loading="lazy" decoding="async"></div>
+          <figcaption><span class="num">04</span>Pink &amp; green garden</figcaption>
+        </figure>
+        <figure class="shot photo" tabindex="0" role="button" aria-label="Open photo: red and silver spiderweb" style="--i:1">
+          <div class="frame"><img src="images/nails-red-spiderweb.jpg" alt="Nails by Amna: deep red shimmer press-on set with silver spiderweb designs" data-caption="Nails · red and silver spiderweb" loading="lazy" decoding="async"></div>
+          <figcaption><span class="num">05</span>Red &amp; silver web</figcaption>
+        </figure>
+        <svg class="deco deco--nails-mandala deco--spin reveal" aria-hidden="true" focusable="false"><use href="#d-mandala"/></svg>
+        <svg class="deco deco--nails-paisley reveal" aria-hidden="true" focusable="false"><use href="#d-paisley"/></svg>
+        <svg class="deco deco--nails-vine reveal" aria-hidden="true" focusable="false"><use href="#d-vine"/></svg>
+        <svg class="deco deco-bold deco--nails-bold reveal" aria-hidden="true" focusable="false"><use href="#d-paisley"/></svg>
+      </div>
+    </section>
+
+    <!-- SERVICES & PRICES -->
+    <section id="services" class="section" data-bg="services">
+      <svg class="deco deco--services deco--spin reveal" aria-hidden="true" focusable="false"><use href="#d-mandala"/></svg>
+      <svg class="deco deco--services-2 deco--spin reveal" aria-hidden="true" focusable="false" style="--i:1"><use href="#d-mandala"/></svg>
+      <svg class="deco deco-bold deco--services-lotus reveal" aria-hidden="true" focusable="false" style="--i:2"><use href="#d-lotus"/></svg>
+      <h2 class="section-title reveal">Services &amp; Prices</h2>
+      <div class="price-groups">
+        <div class="price-group reveal">
+          <h3 class="group-title">Henna</h3>
+          <ul class="price-list">
+            <li><span>Service name</span><span class="price-cell"><span class="price">$ —</span><a href="#booking" class="book-link">Book</a></span></li>
+            <li><span>Service name</span><span class="price-cell"><span class="price">$ —</span><a href="#booking" class="book-link">Book</a></span></li>
+            <li><span>Service name</span><span class="price-cell"><span class="price">$ —</span><a href="#booking" class="book-link">Book</a></span></li>
+          </ul>
+        </div>
+        <div class="price-group reveal" style="--i:1">
+          <h3 class="group-title">Nails</h3>
+          <ul class="price-list">
+            <li><span>Service name</span><span class="price-cell"><span class="price">$ —</span><a href="#booking" class="book-link">Book</a></span></li>
+            <li><span>Service name</span><span class="price-cell"><span class="price">$ —</span><a href="#booking" class="book-link">Book</a></span></li>
+            <li><span>Service name</span><span class="price-cell"><span class="price">$ —</span><a href="#booking" class="book-link">Book</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HENNA AFTERCARE (draft tips: check with Amna) -->
+    <section id="aftercare" class="section">
+      <h2 class="section-title reveal">Henna Aftercare</h2>
+      <p class="section-intro reveal">A few simple steps for a deep, long-lasting stain.</p>
+      <div class="care-grid">
+        <div class="care-card reveal" style="--i:0">
+          <svg class="deco-bold care-icon" aria-hidden="true" focusable="false"><use href="#d-lotus"/></svg>
+          <h3>Keep it on</h3>
+          <p>Leave the paste on for 4–6 hours, or overnight, for a deeper colour.</p>
+        </div>
+        <div class="care-card reveal" style="--i:1">
+          <svg class="deco-bold care-icon" aria-hidden="true" focusable="false"><use href="#d-lotus"/></svg>
+          <h3>Scrape, don't wash</h3>
+          <p>Gently scrape the dried paste off, and keep it away from water for 12–24 hours.</p>
+        </div>
+        <div class="care-card reveal" style="--i:2">
+          <svg class="deco-bold care-icon" aria-hidden="true" focusable="false"><use href="#d-lotus"/></svg>
+          <h3>Let it deepen</h3>
+          <p>Warmth helps the stain develop. It darkens over the next 24–48 hours.</p>
+        </div>
+        <div class="care-card reveal" style="--i:3">
+          <svg class="deco-bold care-icon" aria-hidden="true" focusable="false"><use href="#d-lotus"/></svg>
+          <h3>Make it last</h3>
+          <p>Avoid scrubbing and chlorine. A little oil or balm helps it last 1–3 weeks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KIND WORDS (client reviews, placeholders) -->
+    <section id="kind-words" class="section">
+      <svg class="deco deco--quotes-l reveal" aria-hidden="true" focusable="false"><use href="#d-vine"/></svg>
+      <svg class="deco deco--quotes-r reveal" aria-hidden="true" focusable="false" style="--i:1"><use href="#d-vine"/></svg>
+      <h2 class="section-title reveal">Kind Words</h2>
+      <div class="quotes">
+        <blockquote class="quote-card reveal" style="--i:0">
+          <p>Client quote goes here.</p>
+          <cite>Client name</cite>
+        </blockquote>
+        <blockquote class="quote-card reveal" style="--i:1">
+          <p>Client quote goes here.</p>
+          <cite>Client name</cite>
+        </blockquote>
+        <blockquote class="quote-card reveal" style="--i:2">
+          <p>Client quote goes here.</p>
+          <cite>Client name</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- BOOKING / CONTACT + FAQ -->
+    <section id="booking" class="section" data-bg="booking">
+      <svg class="deco deco--booking deco--spin reveal" aria-hidden="true" focusable="false"><use href="#d-mandala"/></svg>
+      <svg class="deco deco--booking-l reveal" aria-hidden="true" focusable="false"><use href="#d-paisley"/></svg>
+      <svg class="deco deco--booking-r reveal" aria-hidden="true" focusable="false" style="--i:1"><use href="#d-paisley"/></svg>
+      <h2 class="section-title reveal">Booking &amp; Contact</h2>
+      <div class="booking-box reveal">
+        <svg class="deco deco-bold deco--box-corner deco--box-tl" aria-hidden="true" focusable="false"><use href="#d-corner"/></svg>
+        <svg class="deco deco-bold deco--box-corner deco--box-tr" aria-hidden="true" focusable="false"><use href="#d-corner"/></svg>
+        <svg class="deco deco-bold deco--box-corner deco--box-br" aria-hidden="true" focusable="false"><use href="#d-corner"/></svg>
+        <svg class="deco deco-bold deco--box-corner deco--box-bl" aria-hidden="true" focusable="false"><use href="#d-corner"/></svg>
+        <p>Booking and contact details will go here.</p>
+        <div class="contact-options">
+          <a href="#" class="btn btn-outline">WhatsApp</a>
+          <a href="#" class="btn btn-outline">Instagram</a>
+          <a href="#" class="btn btn-outline">Email</a>
+        </div>
+      </div>
+
+      <div class="faq reveal">
+        <svg class="deco deco--faq deco--spin reveal" aria-hidden="true" focusable="false"><use href="#d-mandala"/></svg>
+        <h3 class="group-title">Questions</h3>
+        <details class="faq-item">
+          <summary>Question goes here</summary>
+          <p>Answer goes here.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Question goes here</summary>
+          <p>Answer goes here.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Question goes here</summary>
+          <p>Answer goes here.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile-only "Book now" that appears after the hero and hides at the booking section -->
+  <div class="sticky-book" id="sticky-book">
+    <a href="#booking" class="btn">Book now</a>
+  </div>
+
+  <!-- Back to top: appears once the hero has scrolled away -->
+  <div class="to-top" id="to-top">
+    <a href="#home" class="to-top-btn" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg>
+    </a>
+  </div>
+
+  <footer class="site-footer">
+    <svg class="deco deco--footer deco--spin reveal" aria-hidden="true" focusable="false"><use href="#d-mandala"/></svg>
+    <p>&copy; <span id="year"></span> Amna</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <button class="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+    <figure>
+      <img src="" alt="">
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-next" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <!-- Small "View" circle that follows the mouse over gallery photos (desktop only) -->
+  <div class="view-cursor" aria-hidden="true"><span>View</span></div>
+
+  <script src="js/main.js?v=10"></script>
+</body>
+</html>
