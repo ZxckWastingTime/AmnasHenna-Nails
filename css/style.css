@@ -1,81 +1,100 @@
-/* ---------- Theme ---------- */
+/* ---------- Theme ----------
+   Warm paper surfaces, henna brown as the one accent, gold only in the finger band. */
 :root {
+  --paper: #f7f4ee;      /* page */
+  --card: #fdfbf7;       /* raised surfaces */
+  --raised: #efe9df;     /* photo wells, placeholders */
+  --line: rgba(43, 33, 27, 0.1);
+
+  --text: #2b211b;       /* primary */
+  --text-2: #5e554a;     /* secondary */
+  --text-3: #7b7266;     /* muted: captions and meta only */
+
+  --henna: #6b3e26;      /* accent */
+  --henna-deep: #55301d; /* accent hover */
+  --gold: #b08a4a;       /* finger band only */
   --white: #ffffff;
-  --henna: #6b3e26;
-  --henna-soft: #8b5e3c;
-  --gold: #c9a96a;
-  --text: #33261f;
-  --muted: #6e5f56;   /* darker than before so text stays readable over the photo background */
-  --line: #e6dcd2;
-  --tint: #f7efe8;
 
-  /* Heading font: elegant italic serif (was the very curly Pinyon Script).
-     To try another, change these two lines and the Google Fonts link in index.html. */
+  --font-body: 'Lato', system-ui, sans-serif;
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-display-style: italic;
 
-  /* Henna patterns used as small repeating backgrounds (thin gold line art) */
-  --henna-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18'%3E%3Cpath d='M0 3 Q10 17 20 3 Q30 17 40 3' fill='none' stroke='%23c9a96a' stroke-width='1'/%3E%3Ccircle cx='10' cy='14' r='1.4' fill='%23c9a96a'/%3E%3Ccircle cx='30' cy='14' r='1.4' fill='%23c9a96a'/%3E%3Ccircle cx='20' cy='1.6' r='1' fill='%23c9a96a'/%3E%3C/svg%3E");
-  --henna-vine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='48'%3E%3Cpath d='M12 0 V48' stroke='%23c9a96a' stroke-width='0.8'/%3E%3Cpath d='M12 16 C 6 12 3 8 4 3 C 8 5 11 9 12 16' fill='none' stroke='%23c9a96a' stroke-width='0.8'/%3E%3Cpath d='M12 40 C 18 36 21 32 20 27 C 16 29 13 33 12 40' fill='none' stroke='%23c9a96a' stroke-width='0.8'/%3E%3Ccircle cx='5' cy='28' r='1.2' fill='%23c9a96a'/%3E%3Ccircle cx='19' cy='8' r='1.2' fill='%23c9a96a'/%3E%3C/svg%3E");
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Signature: the scallop-and-dot finger band from Amna's henna, used under every section title */
+  --henna-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18'%3E%3Cpath d='M0 3 Q10 17 20 3 Q30 17 40 3' fill='none' stroke='%23b08a4a' stroke-width='1'/%3E%3Ccircle cx='10' cy='14' r='1.4' fill='%23b08a4a'/%3E%3Ccircle cx='30' cy='14' r='1.4' fill='%23b08a4a'/%3E%3Ccircle cx='20' cy='1.6' r='1' fill='%23b08a4a'/%3E%3C/svg%3E");
 }
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; background: var(--white); }
+html { scroll-behavior: smooth; background: var(--paper); }
 body {
-  font-family: 'Lato', system-ui, sans-serif;
-  font-weight: 300;
-  font-size: 17px;
-  line-height: 1.7;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--text);
-  background: transparent;
+  background: var(--paper);
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; }
-section { scroll-margin-top: 40px; }
-:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+section { scroll-margin-top: 64px; }
+:focus-visible { outline: 2px solid var(--henna); outline-offset: 4px; border-radius: 2px; }
 
-.script {
-  font-family: var(--font-display);
-  font-style: var(--font-display-style);
-  font-weight: 400;
-  color: var(--henna);
+.icon {
+  width: 18px; height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---------- Buttons ---------- */
 .btn {
-  display: inline-block;
-  padding: 14px 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
   background: var(--henna);
   color: var(--white);
   border: 1px solid var(--henna);
-  border-radius: 0;
+  border-radius: 6px;
   text-decoration: none;
-  font-size: 0.85rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  transition: background 0.3s, color 0.3s;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease);
 }
-.btn:hover { background: transparent; color: var(--henna); }
+.btn:hover { background: var(--henna-deep); border-color: var(--henna-deep); }
+.btn:active { transform: scale(0.98); }
+
+.btn-outline {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--line);
+  font-weight: 400;
+}
+.btn-outline:hover { background: var(--raised); border-color: var(--line); }
 
 /* ---------- Header / nav ---------- */
 .site-header {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 50;
+  height: 64px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 32px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
+  padding: 0 32px;
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 .logo {
   font-family: var(--font-display);
-  font-style: var(--font-display-style);
-  font-size: 2rem;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 28px;
   line-height: 1;
   color: var(--henna);
   text-decoration: none;
@@ -83,204 +102,174 @@ section { scroll-margin-top: 40px; }
 .site-nav { display: flex; align-items: center; gap: 32px; }
 .site-nav a {
   position: relative;
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 15px;
+  color: var(--text-2);
   text-decoration: none;
+  transition: color 160ms var(--ease);
 }
-.site-nav a:not(.nav-cta)::after {
+.site-nav a:not(.nav-cta):hover { color: var(--text); }
+.site-nav a.active:not(.nav-cta) { color: var(--text); }
+.site-nav a.active:not(.nav-cta)::after {
   content: "";
   position: absolute;
-  left: 0; bottom: -6px;
-  width: 0; height: 1px;
-  background: var(--gold);
-  transition: width 0.3s;
+  left: 0; right: 0; bottom: -4px;
+  height: 1px;
+  background: var(--henna);
 }
-.site-nav a:not(.nav-cta):hover::after { width: 100%; }
-.nav-cta {
-  border: 1px solid var(--henna);
-  padding: 9px 20px;
-  color: var(--henna);
-  transition: background 0.3s, color 0.3s;
+.site-nav .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: var(--henna);
+  color: var(--white);
+  font-weight: 700;
+  transition: background-color 160ms var(--ease);
 }
-.nav-cta:hover { background: var(--henna); color: var(--white); }
+.site-nav .nav-cta:hover { background: var(--henna-deep); color: var(--white); }
 
 .nav-toggle {
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  width: 30px; height: 22px;
+  width: 24px; height: 16px;
   background: none; border: 0;
   cursor: pointer;
 }
-.nav-toggle span { display: block; height: 1px; width: 100%; background: var(--henna); }
+.nav-toggle span { display: block; height: 1.5px; width: 100%; background: var(--text); border-radius: 1px; }
 
 /* ---------- Layout ---------- */
-main { overflow-x: clip; }   /* decorations may peek past the edges without causing sideways scroll */
+main { overflow-x: clip; }
 .section {
-  position: relative;
-  max-width: 1100px;
+  max-width: 1104px;
   margin: 0 auto;
-  padding: 104px 24px;
+  padding: 96px 24px;
 }
+.section + .section { border-top: 1px solid var(--line); }
+
 .section-title {
-  position: relative;
-  z-index: 1;
   margin-bottom: 48px;
-  padding-bottom: 22px;
   font-family: var(--font-display);
-  font-style: var(--font-display-style);
-  font-weight: 400;
-  font-size: 3.4rem;
-  line-height: 1.2;
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   text-align: center;
-  color: var(--henna);
+  color: var(--text);
 }
+/* The finger band: the one ornament on the page */
 .section-title::after {
   content: "";
-  position: absolute;
-  left: 50%; bottom: 0;
-  width: 140px; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
-  transform: translateX(-50%);
-}
-/* Small gold diamond sitting on the line, like a henna dot */
-.section-title::before {
-  content: "";
-  position: absolute;
-  left: 50%; bottom: -3px;
-  width: 7px; height: 7px;
-  border: 1px solid var(--gold);
-  background: var(--white);
-  transform: translateX(-50%) rotate(45deg);
-  z-index: 1;
+  display: block;
+  width: 120px;
+  height: 18px;
+  margin: 16px auto 0;
+  background: var(--henna-band) repeat-x center;
 }
 
 /* ---------- Hero ---------- */
 .hero {
-  position: relative;
-  min-height: 92vh;
+  min-height: 100vh;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 112px 32px 48px;
+  padding: 112px 32px 64px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 5fr 6fr;
   gap: 64px;
   align-items: center;
 }
-.hero h1 { font-size: 6rem; line-height: 1; margin-bottom: 16px; }
 .eyebrow {
-  margin-bottom: 12px;
-  font-size: 0.75rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--gold);
+  margin-bottom: 16px;
+  font-size: 15px;
+  color: var(--text-2);
 }
-.lead { max-width: 380px; margin: 20px 0 36px; color: var(--muted); }
-.hero-photo { margin: 0; }
-
-/* ---------- About ---------- */
-.about-text {
-  max-width: 620px;
-  margin: 0 auto;
-  text-align: center;
-  font-size: 1.1rem;
-  color: var(--muted);
+.hero-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 112px;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--henna);
 }
+.lead {
+  max-width: 24rem;
+  margin: 24px 0 32px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.hero-photo .frame { aspect-ratio: 4 / 5; max-height: calc(100vh - 176px); margin-left: auto; }
 
-/* ---------- Photos: frame, reveal, parallax, hover ----------
-   The frame stays still; the photo moves inside it. That's the main "premium" cue. */
-.photo { position: relative; z-index: 1; margin: 0; }
+/* ---------- Photos ---------- */
+.photo { position: relative; margin: 0; }
 .frame {
   position: relative;
-  overflow: clip;                /* "clip", not "hidden": keeps the scroll-driven parallax tied to the page */
+  overflow: hidden;
   aspect-ratio: 4 / 5;
-  background: var(--tint);
-  /* fine outer hairline + very soft shadow */
-  box-shadow: 0 0 0 1px rgba(107, 62, 38, 0.16), 0 28px 50px -34px rgba(107, 62, 38, 0.45);
-  view-timeline: --frame block;  /* the photo's parallax follows this frame's position on screen */
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), clip-path 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 4px;
+  background: var(--raised);
 }
 .shot--wide .frame { aspect-ratio: 6 / 5; }
-
-/* The photo is taller than its frame so it has room to drift (parallax) */
 .frame img {
-  position: absolute;
-  left: 0; top: -8%;
-  width: 100%; height: 116%;
-  max-width: none;
+  width: 100%; height: 100%;
   object-fit: cover;
-  transition: scale 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Gold inset hairline: like the opening of a gallery mat */
-.frame::after {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  z-index: 2;
-  border: 1px solid rgba(201, 169, 106, 0.85);
-  pointer-events: none;
-  transition: inset 0.8s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.8s;
+/* ---------- About ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 64px;
+  align-items: center;
+  max-width: 880px;
+  margin: 0 auto;
 }
-/* Soft light sheen that follows the mouse */
-.frame::before {
-  content: "";
+.about-text { font-size: 18px; color: var(--text-2); }
+.about-photo figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+.placeholder-art {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 55%);
-  opacity: 0;
-  transition: opacity 0.6s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
 }
-
-/* Reveal: the frame opens upward like a curtain while the photo settles from 1.15x to 1x */
-.js .photo .frame { clip-path: inset(100% 0 0 0); }
-.js .photo .frame img { scale: 1.15; }
-.js .photo.is-in .frame { clip-path: inset(0 0 0 0); }
-.js .photo.is-in .frame img { scale: 1; }
-.js .photo.revealed .frame { clip-path: none; }   /* lets the soft shadow show once revealed */
-
-/* Parallax: the photo drifts inside its frame as the page scrolls (native, off the main thread).
-   Browsers without scroll-driven animations get a small JS fallback instead. */
-@supports (animation-timeline: view()) {
-  .frame img {
-    animation: photo-parallax linear both;
-    animation-timeline: --frame;
-    animation-range: cover;
-  }
+.placeholder-monogram {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 96px;
+  line-height: 1;
+  color: rgba(107, 62, 38, 0.35);
 }
-@keyframes photo-parallax {
-  from { translate: 0 -6%; }
-  to   { translate: 0 6%; }
-}
-
-/* Hover (mouse only): slow zoom, the gold line tightens, the sheen appears */
-@media (hover: hover) and (pointer: fine) {
-  .js .photo.revealed:hover .frame img { scale: 1.05; }
-  html:not(.js) .photo:hover .frame img { scale: 1.05; }
-  .photo:hover .frame::after { inset: 8px; border-color: var(--gold); }
-  .photo:hover .frame::before { opacity: 1; }
-}
+.placeholder-label { font-size: 13px; color: var(--text-3); }
 
 /* ---------- Galleries: editorial offset layout ---------- */
 .shot { cursor: zoom-in; }
+.shot .frame img { transition: opacity 160ms var(--ease); }
+.shot:hover .frame img { opacity: 0.92; }
 .shot figcaption {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  margin-top: 18px;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text-2);
 }
-.shot .num { font-weight: 400; color: var(--gold); }
+.shot .num {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
 
 .gallery {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: 32px;
@@ -288,131 +277,14 @@ main { overflow-x: clip; }   /* decorations may peek past the edges without caus
   align-items: start;
 }
 .gallery--henna .shot:nth-child(1) { grid-column: 1 / span 5; }
-.gallery--henna .shot:nth-child(2) { grid-column: 6 / span 4; margin-top: 110px; }
+.gallery--henna .shot:nth-child(2) { grid-column: 6 / span 4; margin-top: 112px; }
 .gallery--henna .shot:nth-child(3) { grid-column: 10 / span 3; margin-top: 32px; }
 
 .gallery--nails .shot:nth-child(1) { grid-column: 1 / span 4; }
-.gallery--nails .shot:nth-child(2) { grid-column: 5 / span 4; margin-top: 84px; }
+.gallery--nails .shot:nth-child(2) { grid-column: 5 / span 4; margin-top: 88px; }
 .gallery--nails .shot:nth-child(3) { grid-column: 9 / span 4; margin-top: 28px; }
 .gallery--nails .shot:nth-child(4) { grid-column: 2 / span 6; }
 .gallery--nails .shot:nth-child(5) { grid-column: 9 / span 3; margin-top: 64px; }
-
-/* ---------- Henna line-art decorations ----------
-   Thin gold strokes that draw themselves in when scrolled into view.
-   They sit behind the content (z-index 0) and never catch clicks. */
-.deco-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.deco {
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  overflow: visible;
-  fill: none;
-  stroke: rgba(201, 169, 106, var(--a, 0.6));
-  stroke-width: var(--sw, 1);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.js .deco.reveal {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transform: none;   /* decorations draw in place instead of sliding up */
-  transition: opacity 1.2s ease, stroke-dashoffset 3.2s cubic-bezier(0.45, 0, 0.2, 1);
-  transition-delay: calc(var(--i, 0) * 200ms);
-}
-.js .deco.reveal.visible { stroke-dashoffset: 0; }
-.deco--spin { animation: deco-spin 160s linear infinite; }   /* a barely-noticeable slow turn */
-@keyframes deco-spin { to { rotate: 360deg; } }
-
-.deco--hero-mandala  { width: 360px; height: 360px; left: 38%; top: 8%; --a: 0.55; --sw: 0.7; }
-.deco--hero-paisley  { width: 64px;  height: 101px; left: 3%;  bottom: 7%; --a: 0.7; }
-.deco--about-l       { width: 76px;  height: 120px; left: 3%;  top: 120px; --a: 0.8; }
-.deco--about-r       { width: 76px;  height: 120px; right: 3%; top: 120px; scale: -1 1; --a: 0.8; }
-.deco--henna-mandala { width: 150px; height: 150px; left: 40%; top: -34px; --a: 0.8; --sw: 0.8; }
-.deco--henna-vine    { width: 48px;  height: 240px; right: 4%; top: 400px; --a: 0.7; }
-.deco--nails-mandala { width: 100px; height: 100px; left: 36%; top: -18px; --sw: 0.9; }
-.deco--nails-paisley { width: 64px;  height: 101px; left: 1%;  top: 640px; --a: 0.7; }
-.deco--nails-vine    { width: 48px;  height: 240px; right: 2%; top: 610px; --a: 0.7; }
-.deco--services      { width: 320px; height: 320px; left: -150px; top: 40px; --a: 0.35; --sw: 0.6; }
-.deco--booking       { width: 380px; height: 380px; left: calc(50% - 190px); top: 110px; --a: 0.28; --sw: 0.6; }
-.deco--hero-vine     { width: 44px;  height: 220px; left: 1.5%; top: 15%; --a: 0.7; }
-.deco--about-mandala { width: 300px; height: 300px; left: calc(50% - 150px); top: 36px; --a: 0.22; --sw: 0.6; }
-.deco--henna-corner  { width: 120px; height: 120px; left: 4%;  top: 58px; --a: 0.65; --sw: 0.8; }
-.deco--nails-corner  { width: 120px; height: 120px; right: 4%; top: 58px; --a: 0.65; --sw: 0.8; }
-.deco--services-2    { width: 260px; height: 260px; right: -120px; bottom: 0; --a: 0.3; --sw: 0.6; }
-.deco--quotes-l      { width: 40px;  height: 210px; left: -6px;  top: 150px; --a: 0.65; }
-.deco--quotes-r      { width: 40px;  height: 210px; right: -6px; top: 150px; scale: -1 1; --a: 0.65; }
-.deco--booking-l     { width: 60px;  height: 95px;  left: 3%;  top: 210px; --a: 0.75; }
-.deco--booking-r     { width: 60px;  height: 95px;  right: 3%; top: 210px; scale: -1 1; --a: 0.75; }
-/* Footer mandala sits in the normal flow, centred above the copyright line */
-.deco.deco--footer   { position: static; display: block; width: 56px; height: 56px; margin: 0 auto 14px; --a: 0.8; --sw: 1.2; }
-
-/* Henna border band between sections: scallops and dots, like the finger bands in Amna's work */
-.section::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 50%;
-  width: min(520px, 80%);
-  height: 18px;
-  translate: -50% -50%;
-  background: var(--henna-band) repeat-x center;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
-  opacity: 0.8;
-  pointer-events: none;
-}
-/* Same henna band on the line above the footer */
-.site-footer { position: relative; }
-.site-footer::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 50%;
-  width: min(520px, 80%);
-  height: 18px;
-  translate: -50% -50%;
-  background: var(--henna-band) repeat-x center;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
-  opacity: 0.8;
-  pointer-events: none;
-}
-/* Small mandala beside the "Questions" heading */
-.deco--faq { width: 76px; height: 76px; right: 0; top: -14px; --a: 0.7; --sw: 1; }
-
-/* Content sits above the decorations */
-.hero-text, .about-text, .price-groups, .quotes, .booking-box, .faq { position: relative; z-index: 1; }
-
-/* ---------- "View" cursor over gallery photos (desktop only, JS turns it on) ---------- */
-.view-cursor {
-  position: fixed;
-  left: 0; top: 0;
-  z-index: 90;
-  width: 88px; height: 88px;
-  margin: -44px 0 0 -44px;
-  border-radius: 50%;
-  background: rgba(107, 62, 38, 0.9);
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.66rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  pointer-events: none;
-  scale: 0;
-  transition: scale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.view-cursor span { padding-left: 0.25em; }   /* balances the letter-spacing */
-.view-cursor.on { scale: 1; }
-.has-view-cursor .shot { cursor: none; }
-
-/* ---------- Lightbox opening: the photo grows out of the grid (View Transitions) ---------- */
-::view-transition-group(photo) {
-  animation-duration: 0.6s;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-}
-::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 0.4s; }
-.lightbox.instant { transition: none; }
 
 /* ---------- Services & prices ---------- */
 .price-groups {
@@ -421,81 +293,148 @@ main { overflow-x: clip; }   /* decorations may peek past the edges without caus
   gap: 64px;
 }
 .group-title {
-  margin-bottom: 20px;
+  margin-bottom: 8px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
   font-family: var(--font-display);
-  font-style: var(--font-display-style);
-  font-weight: 400;
-  font-size: 2.2rem;
-  color: var(--henna);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--text);
 }
 .price-list { list-style: none; }
 .price-list li {
   display: flex;
   justify-content: space-between;
-  padding: 16px 0;
-  border-bottom: 1px dotted var(--line);
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
 }
-.price-list li span:first-child { color: var(--muted); }
-.price { color: var(--gold); }
+.price-list li > span:first-child { color: var(--text); }
+.price-cell { display: flex; align-items: center; gap: 24px; }
+.price {
+  min-width: 48px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+.book-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--henna);
+  text-decoration: underline;
+  text-decoration-color: rgba(107, 62, 38, 0.3);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms var(--ease);
+}
+.book-link:hover { text-decoration-color: var(--henna); }
+
+/* ---------- Henna aftercare: a timeline of the stain ---------- */
+.section-intro {
+  max-width: 32rem;
+  margin: -24px auto 48px;
+  text-align: center;
+  color: var(--text-2);
+}
+.care-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.care-step { position: relative; padding-top: 32px; }
+/* The swatch: how the stain looks at this stage, paste to deep brown */
+.care-step::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--stain);
+}
+.care-time {
+  display: block;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+.care-step h3 {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--text);
+}
+.care-step p { margin-top: 8px; font-size: 15px; color: var(--text-2); }
+
+/* ---------- Kind words (testimonials) ---------- */
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.quote-card {
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.quote-card p {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--text);
+}
+.quote-card cite {
+  display: block;
+  margin-top: 16px;
+  font-style: normal;
+  font-size: 14px;
+  color: var(--text-3);
+}
 
 /* ---------- Booking ---------- */
 .booking-box {
   max-width: 720px;
   margin: 0 auto;
-  padding: 56px 24px;
-  border: 1px dashed var(--gold);
+  padding: 48px 32px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
   text-align: center;
-  color: var(--muted);
+  color: var(--text-2);
 }
+.contact-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+
+.faq { max-width: 720px; margin: 80px auto 0; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 56px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 16px;
+  color: var(--text);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 20px; color: var(--text-3); }
+.faq-item[open] summary::after { content: "–"; }
+.faq-item p { padding-bottom: 16px; color: var(--text-2); }
 
 /* ---------- Footer ---------- */
 .site-footer {
-  padding: 40px 24px;
+  padding: 32px 24px;
   border-top: 1px solid var(--line);
   text-align: center;
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  color: var(--muted);
+  font-size: 14px;
+  color: var(--text-3);
 }
 
-/* ---------- Background crossfade ---------- */
-.page-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.page-bg-layer {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 1.2s ease;
-}
-.page-bg-layer.active { opacity: 1; }
-/* Amna's own photos, softly blurred so they read as texture, not as a second gallery */
-.page-bg-layer img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  filter: blur(10px) saturate(0.9);
-  scale: 1.08;   /* hides the blurred edges */
-}
-/* White veil so text stays readable over the photos */
-.page-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.86);
-}
-
-/* ---------- Scroll reveal (only when JS runs) ---------- */
-/* No fixed delays here: js/main.js reveals items one at a time, in page order */
+/* ---------- Scroll reveal (only when JS runs): a short fade and rise ---------- */
 .js .reveal {
   opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 1s ease, transform 1s ease;
+  transform: translateY(8px);
+  transition: opacity 400ms var(--ease), transform 400ms var(--ease);
 }
 .js .reveal.visible { opacity: 1; transform: none; }
 
@@ -508,96 +447,42 @@ main { overflow-x: clip; }   /* decorations may peek past the edges without caus
   align-items: center;
   justify-content: center;
   padding: 40px;
-  background: rgba(40, 28, 22, 0.92);
+  background: rgba(31, 24, 19, 0.94);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 200ms var(--ease);
 }
 .lightbox[hidden] { display: none; }
 .lightbox.open { opacity: 1; }
+.lightbox.instant { transition: none; }
 .lightbox figure { margin: 0; max-width: min(900px, 90vw); text-align: center; }
-.lightbox img { max-height: 78vh; margin: 0 auto; object-fit: contain; }
-.lightbox-caption {
-  margin-top: 16px;
-  font-size: 0.9rem;
-  letter-spacing: 0.1em;
-  color: #f3e9de;
-}
+.lightbox img { max-height: 80vh; margin: 0 auto; object-fit: contain; border-radius: 4px; }
+.lightbox-caption { margin-top: 16px; font-size: 14px; color: #d8cfc3; }
 .lightbox button {
   position: absolute;
-  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
   background: none;
   border: 0;
-  color: var(--white);
-  font-size: 2.5rem;
-  line-height: 1;
+  border-radius: 8px;
+  color: #efe9de;
   cursor: pointer;
+  transition: background-color 160ms var(--ease);
 }
-.lightbox-close { top: 16px; right: 20px; }
-.lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
-.lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox button:hover { background: rgba(255, 255, 255, 0.08); }
+.lightbox button .icon { width: 24px; height: 24px; }
+.lightbox-close { top: 16px; right: 16px; }
+.lightbox-prev { left: 16px; top: calc(50% - 22px); }
+.lightbox-next { right: 16px; top: calc(50% - 22px); }
 body.no-scroll { overflow: hidden; }
 
-/* ---------- Services: per-service "Book" link ---------- */
-.price-cell { display: flex; align-items: baseline; gap: 18px; }
-.book-link {
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--henna);
-  text-decoration: none;
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 2px;
+::view-transition-group(photo) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.book-link:hover { color: var(--gold); }
-
-/* ---------- Kind words (testimonials) ---------- */
-.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.quote-card {
-  margin: 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--gold);
-  text-align: center;
-}
-/* Large gold script quote mark above each review */
-.quote-card::before {
-  content: "\201C";
-  display: block;
-  height: 34px;
-  font-family: var(--font-display);
-  font-style: var(--font-display-style);
-  font-size: 4rem;
-  line-height: 1;
-  color: var(--gold);
-}
-.quote-card p { color: var(--muted); font-size: 1.05rem; }
-.quote-card cite {
-  display: block;
-  margin-top: 16px;
-  font-style: normal;
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--henna);
-}
-
-/* ---------- Booking options + FAQ ---------- */
-.contact-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 32px; }
-.btn-outline { background: transparent; color: var(--henna); }
-.btn-outline:hover { background: var(--henna); color: var(--white); }
-
-.faq { max-width: 720px; margin: 72px auto 0; }
-.faq .group-title { margin-bottom: 8px; }
-.faq-item { padding: 18px 0; border-bottom: 1px dotted var(--line); }
-.faq-item summary {
-  cursor: pointer;
-  list-style: none;
-  font-size: 1.05rem;
-  color: var(--henna);
-}
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: "+"; float: right; color: var(--gold); }
-.faq-item[open] summary::after { content: "–"; }
-.faq-item p { margin-top: 12px; color: var(--muted); }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 200ms; }
 
 /* ---------- Mobile sticky "Book now" ---------- */
 .sticky-book {
@@ -606,305 +491,116 @@ body.no-scroll { overflow: hidden; }
   left: 50%;
   bottom: 20px;
   z-index: 60;
-  transform: translate(-50%, 160%);
+  transform: translate(-50%, 12px);
   opacity: 0;
   visibility: hidden;
-  transition: transform 0.5s ease, opacity 0.5s ease, visibility 0.5s;
+  transition: transform 300ms var(--ease), opacity 300ms var(--ease), visibility 300ms;
 }
 .sticky-book.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
-.sticky-book .btn { box-shadow: 0 6px 18px rgba(107, 62, 38, 0.25); white-space: nowrap; }
-
-/* ---------- Bold henna decorations (filled shapes, more noticeable) ----------
-   Henna-brown fill with a gold outline. They grow gently into place instead of drawing in. */
-.deco-bold {
-  fill: rgba(107, 62, 38, var(--fa, 0.16));
-  stroke: rgba(176, 138, 74, var(--a, 0.95));
-  stroke-width: var(--sw, 1.5);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.js .deco.deco-bold.reveal {
-  stroke-dasharray: none;
-  stroke-dashoffset: 0;
-  scale: 0.8;
-  transition: opacity 1.2s ease, scale 1.6s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--i, 0) * 150ms);
-}
-.js .deco.deco-bold.reveal.visible { scale: 1; }
-
-.deco--about-corner-tl { width: 110px; height: 110px; left: 0;  top: 28px; }
-.deco--about-corner-br { width: 110px; height: 110px; right: 0; bottom: 28px; rotate: 180deg; }
-.deco--henna-bold      { width: 92px;  height: 146px; left: -46px; top: 360px; --fa: 0.2; }
-.deco--nails-bold      { width: 84px;  height: 133px; left: -40px; top: 40px; rotate: -20deg; --fa: 0.2; }
-.deco--services-lotus  { width: 64px;  height: 48px;  left: calc(50% - 32px); top: 330px; --fa: 0.22; }
-
-/* Corner flourishes on the booking box */
-.deco--box-corner { width: 64px; height: 64px; --fa: 0.2; --sw: 1.6; }
-.deco--box-tl { left: -12px;  top: -12px; }
-.deco--box-tr { right: -12px; top: -12px;    rotate: 90deg; }
-.deco--box-br { right: -12px; bottom: -12px; rotate: 180deg; }
-.deco--box-bl { left: -12px;  bottom: -12px; rotate: 270deg; }
-
-/* Filled lotus sitting in the middle of each henna border band */
-.section::after {
-  content: "";
-  position: absolute;
-  top: 0; left: 50%;
-  width: 70px; height: 50px;
-  translate: -50% -50%;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -26 64 48'%3E%3Cg fill='%236b3e26' fill-opacity='0.2' stroke='%23b08a4a' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M0 -22 C 8 -11, 8 2, 0 10 C -8 2, -8 -11, 0 -22 Z'/%3E%3Cpath d='M0 10 C -4 -2, -13 -11, -24 -11 C -22 0, -13 9, 0 10 Z'/%3E%3Cpath d='M0 10 C 4 -2, 13 -11, 24 -11 C 22 0, 13 9, 0 10 Z'/%3E%3Cpath d='M-2 10 C -10 6, -20 4, -28 7 C -21 13, -10 14, -2 10 Z'/%3E%3Cpath d='M2 10 C 10 6, 20 4, 28 7 C 21 13, 10 14, 2 10 Z'/%3E%3C/g%3E%3Cpath d='M-18 16 Q0 24 18 16' fill='none' stroke='%23b08a4a' stroke-width='1.3'/%3E%3Ccircle cx='0' cy='19.5' r='1.8' fill='%23b08a4a'/%3E%3C/svg%3E") center / 54px auto no-repeat,
-    radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
-  pointer-events: none;
-}
-
-/* ---------- About: artist photo + text ---------- */
-.about-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 64px;
-  align-items: center;
-  max-width: 880px;
-  margin: 0 auto;
-}
-.about-grid .about-text { max-width: none; margin: 0; text-align: left; }
-.about-photo figcaption {
-  margin-top: 16px;
-  text-align: center;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.placeholder-art {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(160deg, #faf3ec, #eedcc7);
-}
-.placeholder-mandala {
-  position: absolute;
-  width: 80%; height: 80%;
-  fill: none;
-  stroke: rgba(176, 138, 74, 0.55);
-  stroke-width: 0.7;
-}
-.placeholder-monogram {
-  position: relative;
-  font-family: var(--font-display);
-  font-style: var(--font-display-style);
-  font-size: 6.5rem;
-  line-height: 1;
-  color: rgba(107, 62, 38, 0.6);
-}
-.placeholder-label {
-  position: relative;
-  margin-top: 6px;
-  font-size: 0.66rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--henna);
-}
-
-/* ---------- Henna aftercare ---------- */
-.section-intro {
-  position: relative;
-  z-index: 1;
-  max-width: 520px;
-  margin: -24px auto 40px;
-  text-align: center;
-  color: var(--muted);
-}
-.care-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.care-card {
-  padding: 28px 18px 26px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.65);
-  text-align: center;
-}
-.care-icon { display: block; width: 58px; height: 44px; margin: 0 auto 8px; --fa: 0.2; }
-.care-card h3 {
-  font-family: var(--font-display);
-  font-style: var(--font-display-style);
-  font-weight: 400;
-  font-size: 1.8rem;
-  line-height: 1.3;
-  color: var(--henna);
-}
-.care-card p { margin-top: 8px; font-size: 0.95rem; color: var(--muted); }
-
-/* ---------- Active section in the menu ---------- */
-.site-nav a.active:not(.nav-cta) { color: var(--henna); }
-.site-nav a.active:not(.nav-cta)::after { width: 100%; }
+.sticky-book .btn { box-shadow: 0 8px 24px rgba(43, 33, 27, 0.16); white-space: nowrap; }
 
 /* ---------- Back to top ---------- */
 .to-top {
   position: fixed;
-  right: 18px;
+  right: 20px;
   bottom: 20px;
   z-index: 60;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(16px);
-  transition: opacity 0.4s ease, visibility 0.4s, transform 0.4s ease;
+  transform: translateY(8px);
+  transition: opacity 300ms var(--ease), visibility 300ms, transform 300ms var(--ease);
 }
 .to-top.show { opacity: 1; visibility: visible; transform: none; }
 .to-top-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 46px; height: 46px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--gold);
-  color: var(--henna);
+  width: 44px; height: 44px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  box-shadow: 0 1px 2px rgba(43, 33, 27, 0.06);
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
 }
-.to-top-btn:hover { background: var(--henna); color: var(--white); }
-.to-top-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.to-top-btn:hover { background: var(--raised); color: var(--text); }
 
 /* ---------- Skip link (keyboard users) ---------- */
 .skip-link {
   position: fixed;
-  left: 16px; top: -60px;
+  left: 16px; top: -64px;
   z-index: 200;
-  padding: 10px 18px;
+  padding: 8px 16px;
+  border-radius: 6px;
   background: var(--henna);
   color: var(--white);
   text-decoration: none;
-  transition: top 0.2s;
 }
 .skip-link:focus { top: 16px; }
-
-/* ---------- Magnetic buttons (mouse only, JS adds .magnet) ---------- */
-/* Uses the individual `translate` and `scale` properties so it never
-   overwrites the transform some buttons already use (lightbox arrows). */
-.magnet {
-  will-change: translate, scale;
-  /* Snap back with a small overshoot when the cursor leaves */
-  transition: translate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
-              scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
-              background 0.3s, color 0.3s;
-}
-.magnet.following {
-  /* Follow the cursor closely while it is near */
-  transition: translate 0.15s ease-out, scale 0.15s ease-out, background 0.3s, color 0.3s;
-}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
-    padding-top: 110px;
-    text-align: center;
+    gap: 40px;
+    min-height: 0;
+    padding: 112px 24px 64px;
   }
-  .lead { margin-left: auto; margin-right: auto; }
-  .hero h1 { font-size: 4.5rem; }
-  /* Tablet: two columns, every second photo dropped a little for rhythm */
-  .gallery { grid-template-columns: repeat(2, 1fr); column-gap: 24px; row-gap: 48px; grid-auto-flow: dense; }
+  .hero-title { font-size: 80px; }
+  .hero-photo .frame { max-height: none; margin: 0; }
+  .gallery { grid-template-columns: repeat(2, 1fr); column-gap: 24px; row-gap: 40px; }
   .gallery .shot { grid-column: auto !important; margin-top: 0 !important; }
-  .gallery .shot:nth-child(even) { margin-top: 64px !important; }
+  .gallery .shot:nth-child(even) { margin-top: 48px !important; }
   .gallery .shot--wide { grid-column: 1 / -1 !important; margin-top: 0 !important; }
   .price-groups { grid-template-columns: 1fr; gap: 48px; }
   .section { padding: 80px 24px; }
-
-  /* Smaller screens: decorations move to the edges and shrink, so they fill space without covering photos.
-     (The ones inside the galleries are hidden because the galleries become swipe strips.) */
-  .deco--henna-mandala, .deco--henna-vine,
-  .deco--nails-mandala, .deco--nails-paisley, .deco--nails-vine,
-  .deco--hero-vine, .deco--henna-bold, .deco--nails-bold, .deco--services-lotus { display: none; }
-  .deco--about-corner-tl, .deco--about-corner-br { width: 72px; height: 72px; }
-  .deco--box-corner { width: 48px; height: 48px; }
   .about-grid { grid-template-columns: 1fr; gap: 32px; max-width: 520px; }
-  .about-photo { width: 72%; max-width: 300px; margin: 0 auto; }
-  .about-grid .about-text { text-align: center; }
-  .care-grid { grid-template-columns: repeat(2, 1fr); }
-  .deco--hero-mandala  { width: 260px; height: 260px; left: auto; right: -70px; top: 70px; }
-  .deco--hero-paisley  { width: 44px; height: 70px; left: 4%; bottom: auto; top: 96px; }
-  .deco--about-l       { width: 44px; height: 70px; left: 2%;  top: 34px; }
-  .deco--about-r       { width: 44px; height: 70px; right: 2%; top: 34px; }
-  .deco--about-mandala { width: 230px; height: 230px; left: calc(50% - 115px); top: 30px; }
-  .deco--henna-corner  { width: 96px; height: 96px; left: -26px; top: 40px; }
-  .deco--nails-corner  { width: 96px; height: 96px; right: -26px; top: 40px; }
-  .deco--services      { width: 240px; height: 240px; left: -120px; }
-  .deco--services-2    { width: 200px; height: 200px; right: -100px; }
-  .deco--quotes-l      { width: 30px; height: 160px; left: -4px;  top: 140px; }
-  .deco--quotes-r      { width: 30px; height: 160px; right: -4px; top: 140px; }
-  .deco--booking       { width: 280px; height: 280px; left: calc(50% - 140px); }
-  .deco--booking-l     { width: 38px; height: 60px; left: 2%;  top: 40px; }
-  .deco--booking-r     { width: 38px; height: 60px; right: 2%; top: 40px; }
+  .about-photo { width: 72%; max-width: 280px; margin: 0 auto; }
+  .about-text { text-align: center; }
+  .care-steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
 }
 
 @media (max-width: 820px) {
   .nav-toggle { display: flex; }
   .site-nav {
     position: fixed;
-    top: 68px; left: 0; right: 0;
+    top: 64px; left: 0; right: 0;
     flex-direction: column;
-    gap: 24px;
-    padding: 32px;
-    background: var(--white);
+    align-items: flex-start;
+    gap: 4px;
+    padding: 16px 24px 24px;
+    background: var(--paper);
     border-bottom: 1px solid var(--line);
-    transform: translateY(-120%);
+    opacity: 0;
+    transform: translateY(-8px);
     visibility: hidden;
-    transition: transform 0.4s ease, visibility 0.4s;
+    transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 200ms;
   }
-  .site-nav.open { transform: none; visibility: visible; }
-}
-
-@media (max-width: 820px) {
+  .site-nav a:not(.nav-cta) { display: flex; align-items: center; height: 44px; font-size: 16px; }
+  .site-nav a.active:not(.nav-cta)::after { bottom: 8px; }
+  .site-nav .nav-cta { margin-top: 12px; height: 44px; }
+  .site-nav.open { opacity: 1; transform: none; visibility: visible; }
   .sticky-book { display: block; }
 }
 
 @media (max-width: 700px) {
-  .quotes { grid-template-columns: 1fr; gap: 40px; }
+  .quotes { grid-template-columns: 1fr; gap: 32px; }
   .faq { margin-top: 64px; }
-  .care-grid { grid-template-columns: 1fr; gap: 16px; }
-  .to-top { right: 14px; bottom: 22px; }
-
-  /* Phones: photos stack top to bottom (no sideways scrolling), staggered left and right
-     like a magazine page, with a small henna vine running down the empty side of each one */
-  .gallery { display: flex; flex-direction: column; gap: 44px; }
-  .gallery .shot,
-  .gallery .shot:nth-child(even) { width: 80%; margin-top: 0 !important; }
-  .gallery .shot:nth-child(odd)  { align-self: flex-start; }
-  .gallery .shot:nth-child(even) { align-self: flex-end; }
-  .gallery .shot.shot--wide { width: 100%; align-self: center; }
-  .gallery .shot::after {
-    content: "";
-    position: absolute;
-    top: 10%;
-    width: 24px;
-    height: 64%;
-    background: var(--henna-vine) repeat-y center top;
-    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
-    opacity: 0.9;
-    pointer-events: none;
-  }
-  /* centre the vine in the gap beside the photo (the gap is 25% of the photo's width) */
-  .gallery .shot:nth-child(odd)::after  { left: calc(112.5% - 12px); }
-  .gallery .shot:nth-child(even)::after { right: calc(112.5% - 12px); }
-  .gallery .shot--wide::after { display: none; }
+  .care-steps { grid-template-columns: 1fr; }
+  .to-top { right: 16px; bottom: 24px; }
 }
 
 @media (max-width: 480px) {
-  .site-header { padding: 16px 20px; }
-  .section-title { font-size: 2.6rem; }
-  .hero h1 { font-size: 4rem; }
+  .site-header { padding: 0 20px; }
+  .section-title { font-size: 40px; }
+  .hero-title { font-size: 72px; }
+  .lead { font-size: 18px; }
+  .gallery { grid-template-columns: 1fr; row-gap: 32px; }
+  .gallery .shot:nth-child(even) { margin-top: 0 !important; }
   .lightbox { padding: 20px; }
-  .lightbox-prev, .lightbox-next { font-size: 2rem; }
 }
 
-/* ---------- Reduced motion ----------
-   Only applies when js/main.js adds .reduce-motion to <html>. That happens only if
-   RESPECT_REDUCED_MOTION is set to true there AND the visitor has "reduce motion" on.
-   By default it's off, because the site owner wants every effect visible. */
+/* ---------- Reduced motion ---------- */
 html.reduce-motion { scroll-behavior: auto; }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { transition: none !important; animation: none !important; }
 .js.reduce-motion .reveal { opacity: 1; transform: none; }
-.js.reduce-motion .photo .frame { clip-path: none; }
-.js.reduce-motion .photo .frame img { scale: 1; translate: none; }
