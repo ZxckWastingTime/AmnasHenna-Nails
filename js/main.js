@@ -240,7 +240,7 @@
         var r = frame.getBoundingClientRect();
         var progress = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
         var img = frame.querySelector('img');
-        if (img) img.style.translate = '0 ' + (progress * 12 - 6).toFixed(2) + '%';   // placeholder frames have no img
+        if (img) img.style.translate = '0 ' + (progress * 6 - 3).toFixed(2) + '%';   // placeholder frames have no img
       });
     }
     function queueParallax() {
@@ -267,7 +267,7 @@
   // ---------- Photo tilt + sheen (mouse only) ----------
   // A gentle 4-degree turn toward the cursor, with a soft light that follows it.
   if (finePointer && !reduceMotion) {
-    var MAX_TILT = 4;
+    var MAX_TILT = 3;
 
     photoEls.forEach(function (photo) {
       var frame = photo.querySelector('.frame');
